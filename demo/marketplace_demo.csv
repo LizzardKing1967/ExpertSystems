@@ -1,0 +1,37 @@
+seller,product_id,product,category,brand,text,rating,date,verified_purchase,account_days,reviews_total
+ТехноДом,H100,Aurora Headphones,electronics,Aurora,"The battery stopped working after three weeks.",1,2026-11-01,true,200,5
+ТехноДом,H100,Aurora Headphones,electronics,Aurora,"The speaker is broken and the battery is weak.",2,2026-11-03,true,120,4
+ТехноДом,H100,Aurora Headphones,electronics,Aurora,"The battery stopped working and the charger gets hot.",1,2026-11-20,true,80,3
+ТехноДом,H100,Aurora Headphones,electronics,Aurora,"The speaker is broken after a week.",1,2026-11-21,true,90,2
+ТехноДом,H100,Aurora Headphones,electronics,Aurora,"The headphones stopped working; contact me at test@example.com.",1,2026-11-22,false,2,1
+ТехноДом,H100,Aurora Headphones,electronics,Aurora,"The left speaker is broken.",1,2026-11-23,true,30,2
+ТехноДом,H100,Aurora Headphones,electronics,Aurora,"Sound quality is excellent and the battery lasts long.",5,2026-11-24,true,90,8
+ТехноДом,H100,Aurora Headphones,electronics,Aurora,"The charger is missing and the device stopped working.",1,2026-11-25,true,60,3
+УмныйДом,H100,Aurora Headphones,electronics,Aurora,"Good sound and a comfortable fit.",5,2026-11-24,true,90,6
+УмныйДом,H100,Aurora Headphones,electronics,Aurora,"The package arrived damaged and delivery was late.",2,2026-11-25,true,40,2
+УмныйДом,V200,Nova Robot Vacuum,appliances,Nova,"The motor stopped working after two weeks.",1,2026-11-24,true,50,3
+УмныйДом,V200,Nova Robot Vacuum,appliances,Nova,"The vacuum makes a loud noise and has poor suction.",2,2026-11-25,true,90,2
+УмныйДом,V200,Nova Robot Vacuum,appliances,Nova,"Cleans well and is quiet.",5,2026-11-26,true,100,4
+СтильМаркет,J300,Northwind Jacket,clothing,Northwind,"The jacket runs small and the zipper broke.",1,2026-11-24,true,90,4
+СтильМаркет,J300,Northwind Jacket,clothing,Northwind,"The seam came apart and the fabric is thin.",2,2026-11-25,true,100,5
+СтильМаркет,J300,Northwind Jacket,clothing,Northwind,"Warm jacket and comfortable fit.",5,2026-11-26,true,70,2
+СтильМаркет,S400,Linen Shirt,clothing,Northwind,"The shirt shrank after washing and is too small.",1,2026-11-24,true,60,4
+СтильМаркет,S400,Linen Shirt,clothing,Northwind,"The fabric is see-through and colour faded.",2,2026-11-25,true,90,4
+СтильМаркет,S400,Linen Shirt,clothing,Northwind,"Soft material and nice colour.",5,2026-11-26,true,120,5
+ГородЭлектро,H100,Aurora Headphones,electronics,Aurora,"The charger was missing from the box and the cable was damaged.",2,2026-11-26,true,50,4
+ГородЭлектро,H100,Aurora Headphones,electronics,Aurora,"Great sound and quick delivery.",5,2026-11-27,true,210,7
+ГородЭлектро,L500,Vertex Laptop,electronics,Vertex,"The screen has dead pixels and the battery stopped working.",1,2026-11-26,true,75,3
+ГородЭлектро,L500,Vertex Laptop,electronics,Vertex,"Fast laptop with a bright display.",5,2026-11-27,true,300,9
+ТехноДом,L500,Vertex Laptop,electronics,Vertex,"The delivery was late and the box was badly damaged.",2,2026-11-26,true,85,3
+ТехноДом,L500,Vertex Laptop,electronics,Vertex,"Good laptop but the fan makes a loud noise.",3,2026-11-27,true,150,6
+ДомПлюс,V200,Nova Robot Vacuum,appliances,Nova,"The filter was missing from the package.",2,2026-11-24,true,130,3
+ДомПлюс,V200,Nova Robot Vacuum,appliances,Nova,"Reliable vacuum and good cleaning performance.",5,2026-11-25,true,220,5
+ДомПлюс,K600,Polar Kettle,appliances,Polar,"The kettle is leaking and the switch is broken.",1,2026-11-26,true,65,2
+ДомПлюс,K600,Polar Kettle,appliances,Polar,"Boils water quickly and works well.",5,2026-11-27,true,100,4
+УмныйДом,K600,Polar Kettle,appliances,Polar,"The kettle arrived with damaged packaging.",2,2026-11-27,true,95,5
+МодаЛайн,J300,Northwind Jacket,clothing,Northwind,"The jacket runs large and the colour is not like the picture.",2,2026-11-25,true,110,4
+МодаЛайн,J300,Northwind Jacket,clothing,Northwind,"The seams are neat and the fabric is warm.",5,2026-11-26,true,230,8
+МодаЛайн,D700,Everyday Jeans,clothing,Everyday,"The jeans are too short and the zipper broke.",1,2026-11-26,true,45,3
+МодаЛайн,D700,Everyday Jeans,clothing,Everyday,"Comfortable fit and soft fabric.",5,2026-11-27,true,110,4
+СтильМаркет,D700,Everyday Jeans,clothing,Everyday,"The fabric faded after washing and started pilling.",2,2026-11-27,true,140,6
+СтильМаркет,D700,Everyday Jeans,clothing,Everyday,"Great quality and perfect fit.",5,2026-11-28,true,200,4
