@@ -4,14 +4,14 @@ services:
     ports:
       - "8001:8001"
     volumes:
-      - ./knowledge_service/data:/app/data
+      - knowledge_data:/app/data
 
   ml-service:
     build: ./ml_service
     ports:
       - "8002:8002"
     volumes:
-      - ./ml_service/data:/app/data
+      - ml_data:/app/data
 
   backend:
     build: ./backend
@@ -24,7 +24,7 @@ services:
       - knowledge-service
       - ml-service
     volumes:
-      - ./backend/data:/app/data
+      - backend_data:/app/data
 
   frontend:
     build: ./frontend
@@ -32,4 +32,9 @@ services:
       - "5173:5173"
     depends_on:
       - backend
+
+volumes:
+  knowledge_data:
+  ml_data:
+  backend_data:
 

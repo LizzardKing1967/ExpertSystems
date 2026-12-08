@@ -49,3 +49,7 @@ class ProductReportInput(BaseModel):
     product_id: str
     reviews: list[dict]
 
+
+class BatchAnalyzeInput(BaseModel):
+    reviews: list[ReviewInput] = Field(min_length=1, max_length=500)
+

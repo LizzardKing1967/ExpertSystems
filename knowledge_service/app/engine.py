@@ -1,6 +1,17 @@
 import re
 
 from .knowledge_base import CONTACT_MARKERS, DEFAULT_ONTOLOGY, POSITIVE_MARKERS
+from .imported_knowledge import RULES
+
+IMPORTED_CATEGORIES = {
+    "Одежда": "clothing",
+    "Электроника": "electronics",
+    "Товары для дома": "appliances",
+}
+IMPORTED_PATTERNS = {
+    rule.id: re.compile(rule.pattern, re.IGNORECASE)
+    for rule in RULES if rule.condition == "text"
+}
 
 
 def _normalise(text: str) -> str:
@@ -65,6 +76,7 @@ def _condition_matches(condition: dict, review: dict, facts: list[dict]) -> tupl
 
 def analyze(review: dict, rules: list[dict]) -> dict:
     facts = extract_facts(review)
+    facts.append({"attribute": "оценка", "value": review["rating"], "cf": 1.0, "source": "входные данные"})
     conclusions: list[dict] = []
     trace: list[dict] = []
     for rule in rules:
@@ -72,20 +84,48 @@ def analyze(review: dict, rules: list[dict]) -> dict:
         if not matched:
             continue
         conclusion_cf = round(condition_cf * rule["cf"], 2)
-        conclusion = {**rule["conclusion"], "cf": conclusion_cf, "rule_id": rule["rule_id"]}
+        conclusion = {**rule["conclusion"], "cf": conclusion_cf, "rule_id": rule["rule_id"], "weight": 1}
         conclusions.append(conclusion)
         trace.append({"rule_id": rule["rule_id"], "rule_name": rule["name"], "evidence": evidence, "rule_cf": rule["cf"], "conclusion_cf": conclusion_cf, "explanation": rule["explanation"]})
 
+    category = IMPORTED_CATEGORIES[review.get("category", "Одежда")]
+    for rule in sorted(RULES, key=lambda item: -item.priority):
+        if category not in rule.categories:
+            continue
+        if rule.condition == "text":
+            match = IMPORTED_PATTERNS[rule.id].search(review["text"])
+            matched = bool(match)
+        else:
+            match = None
+            matched = (review.get("verified_purchase") is False
+                       and review.get("author_age_days") is not None
+                       and review["author_age_days"] < 7
+                       and review.get("author_reviews_total") == 1)
+        if not matched:
+            continue
+        fact = {"attribute": rule.attribute, "value": rule.conclusion, "cf": rule.cf,
+                "source": rule.id, "matched_text": match.group(0) if match else None}
+        facts.append(fact)
+        trace.append({"rule_id": rule.id, "rule_name": rule.conclusion, "evidence": [fact],
+                      "rule_cf": rule.cf, "conclusion_cf": rule.cf, "explanation": rule.explanation,
+                      "weight": rule.weight})
+        if rule.attribute == "флаг":
+            conclusions.append({"kind": "flag", "value": rule.conclusion, "cf": rule.cf, "rule_id": rule.id})
+        elif rule.recommendation and review["rating"] <= 2:
+            conclusions.append({"kind": "recommendation", "value": rule.recommendation, "cf": rule.cf, "rule_id": rule.id, "weight": rule.weight})
+
     actions = [item["value"] for item in conclusions if item["kind"] == "action"] or ["Опубликовать"]
     flags = [item["value"] for item in conclusions if item["kind"] == "flag"]
+    if flags and actions == ["Опубликовать"]:
+        actions = ["На модерацию"]
     recommendations = [item["value"] for item in conclusions if item["kind"] == "recommendation"]
     adjustments = [item["value"] for item in conclusions if item["kind"] == "rating_adjustment"]
     return {
         "facts": facts,
         "conclusions": conclusions,
         "action": actions[0],
-        "flags": flags,
-        "recommendations": recommendations,
+        "flags": list(dict.fromkeys(flags)),
+        "recommendations": list(dict.fromkeys(recommendations)),
         "rating_adjustment": adjustments[0] if adjustments else None,
         "trace": trace,
         "ml_prediction": review.get("ml_prediction"),

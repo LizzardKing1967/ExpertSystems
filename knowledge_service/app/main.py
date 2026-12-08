@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException
 
 from .engine import analyze, build_product_report
 from .knowledge_base import DEFAULT_ONTOLOGY
-from .models import ProductReportInput, ReviewInput, RuleCreate, RuleUpdate
+from .models import BatchAnalyzeInput, ProductReportInput, ReviewInput, RuleCreate, RuleUpdate
 from .repository import create_rule, get_rule, initialize, list_rules, update_rule
 
 
@@ -52,6 +52,12 @@ async def edit_rule(rule_id: str, changes: RuleUpdate) -> dict:
 @app.post("/analyze")
 async def analyze_review(review: ReviewInput) -> dict:
     return analyze(review.model_dump(), list_rules(enabled_only=True))
+
+
+@app.post("/analyze/batch")
+async def analyze_batch(payload: BatchAnalyzeInput) -> list[dict]:
+    rules = list_rules(enabled_only=True)
+    return [analyze(review.model_dump(), rules) for review in payload.reviews]
 
 
 @app.post("/reports/product")

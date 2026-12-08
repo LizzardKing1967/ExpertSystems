@@ -35,14 +35,21 @@ def model_info() -> dict:
 
 def predict_rating(text: str) -> dict:
     model, metadata = load_artifacts()
-    predicted_rating = float(model.predict([text])[0])
-    predicted_rating = min(5.0, max(1.0, predicted_rating))
+    return predict_ratings([text])[0]
+
+
+def predict_ratings(texts: list[str]) -> list[dict]:
+    model, metadata = load_artifacts()
+    predicted_ratings = model.predict(texts)
     # Это оценка надёжности модели по тестовой MAE, а не вероятность конкретного ответа.
     confidence = min(1.0, max(0.0, 1 - float(metadata["metrics"]["mae"]) / 4))
-    return {
-        "predicted_rating": round(predicted_rating, 2),
-        "rating_class": rating_class(predicted_rating),
-        "confidence": round(confidence, 2),
-        "model_name": metadata["model_name"],
-        "model_version": metadata["model_version"],
-    }
+    return [
+        {
+            "predicted_rating": round(min(5.0, max(1.0, float(predicted_rating))), 2),
+            "rating_class": rating_class(float(predicted_rating)),
+            "confidence": round(confidence, 2),
+            "model_name": metadata["model_name"],
+            "model_version": metadata["model_version"],
+        }
+        for predicted_rating in predicted_ratings
+    ]

@@ -11,3 +11,7 @@ class PredictionResponse(BaseModel):
     confidence: float = Field(ge=0, le=1)
     model_name: str
     model_version: str
+
+
+class BatchPredictionRequest(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=500)
