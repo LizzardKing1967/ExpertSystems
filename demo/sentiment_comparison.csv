@@ -1,0 +1,31 @@
+﻿seller,product_id,product,category,brand,text,expected
+Demo Shop,T100,Demo product,electronics,Demo,The battery stopped working after one week.,negative
+Demo Shop,T100,Demo product,electronics,Demo,The device arrived broken and unusable.,negative
+Demo Shop,T100,Demo product,electronics,Demo,The sound quality is terrible and the headphones hurt my ears.,negative
+Demo Shop,T100,Demo product,electronics,Demo,The charger was missing from the box.,negative
+Demo Shop,T100,Demo product,electronics,Demo,The screen failed after a few days of normal use.,negative
+Fashion Demo,C100,Clothing,clothing,Fashion,The jacket runs small and the zipper broke.,negative
+Home Demo,A100,Home appliance,appliances,Home,The vacuum makes a loud noise and barely picks up dust.,negative
+Home Demo,A100,Home appliance,appliances,Home,Very disappointed; the kettle leaks water everywhere.,negative
+Fashion Demo,C100,Clothing,clothing,Fashion,The fabric shrank after washing and the seams came apart.,negative
+Demo Shop,T100,Demo product,electronics,Demo,The seller sent the wrong item and refused a refund.,negative
+Demo Shop,T100,Demo product,electronics,Demo,The product is excellent and works perfectly.,positive
+Demo Shop,T100,Demo product,electronics,Demo,I love these headphones; the sound is clear and comfortable.,positive
+Demo Shop,T100,Demo product,electronics,Demo,The battery lasts all day and the charger works well.,positive
+Demo Shop,T100,Demo product,electronics,Demo,Great quality and fast delivery.,positive
+Fashion Demo,C100,Clothing,clothing,Fashion,The jacket fits perfectly and the fabric is soft.,positive
+Home Demo,A100,Home appliance,appliances,Home,The vacuum cleans the room quietly and reliably.,positive
+Demo Shop,T100,Demo product,electronics,Demo,I am very happy with this purchase and would buy it again.,positive
+Home Demo,A100,Home appliance,appliances,Home,The kettle heats quickly and switches off as expected.,positive
+Demo Shop,T100,Demo product,electronics,Demo,The laptop screen is bright and the keyboard is comfortable.,positive
+Demo Shop,T100,Demo product,electronics,Demo,Everything arrived in perfect condition and works well.,positive
+Demo Shop,T100,Demo product,electronics,Demo,It is an average product with both advantages and disadvantages.,neutral
+Demo Shop,T100,Demo product,electronics,Demo,The item arrived yesterday; I have not tested it yet.,neutral
+Demo Shop,T100,Demo product,electronics,Demo,The package contains the device and a charging cable.,neutral
+Fashion Demo,C100,Clothing,clothing,Fashion,The fabric is blue and the size is medium.,neutral
+Demo Shop,T100,Demo product,electronics,Demo,The battery lasts about six hours during my normal routine.,neutral
+Home Demo,A100,Home appliance,appliances,Home,The vacuum has two speed settings and a removable filter.,neutral
+Fashion Demo,C100,Clothing,clothing,Fashion,The jacket has two pockets and a zipper.,neutral
+Demo Shop,T100,Demo product,electronics,Demo,The device is adequate but nothing stands out.,neutral
+Home Demo,A100,Home appliance,appliances,Home,The kettle has a one litre capacity and a black handle.,neutral
+Demo Shop,T100,Demo product,electronics,Demo,The order arrived on Tuesday and the box was sealed.,neutral
